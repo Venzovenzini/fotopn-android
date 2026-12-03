@@ -1,0 +1,11 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+.DS_Store
+# Contraseña de la llave de firma: nunca al repositorio
+signing/keystore.properties
