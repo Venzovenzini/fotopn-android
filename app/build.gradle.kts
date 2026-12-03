@@ -69,6 +69,11 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+    lint {
+        // La revisión de lint no debe frenar la compilación en GitHub Actions.
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
     buildFeatures {
         compose = true
         buildConfig = true

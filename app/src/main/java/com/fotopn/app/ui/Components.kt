@@ -48,8 +48,8 @@ import java.io.File
 // ---------- marcas de registro (clase .blueprint del sistema de diseño) ----------
 
 /** Borde fino y cruces de registro en las cuatro esquinas, dibujadas por fuera del recuadro. */
-fun Modifier.blueprint(border: Color = C.Divider, mark: Color = C.Mark): Modifier = this
-    .border(1.dp, border)
+fun Modifier.blueprint(borderColor: Color = C.Divider, mark: Color = C.Mark): Modifier = this
+    .border(1.dp, borderColor)
     .drawWithContent {
         drawContent()
         val half = 5.5.dp.toPx()
@@ -105,7 +105,7 @@ fun FButton(
     }
     Row(
         modifier = modifier
-            .then(if (blueprint) Modifier.blueprint(border = borderColor) else Modifier.border(1.dp, borderColor))
+            .then(if (blueprint) Modifier.blueprint(borderColor = borderColor) else Modifier.border(1.dp, borderColor))
             .alpha(if (enabled) 1f else 0.45f)
             .background(bg)
             .clickable(enabled = enabled, onClick = onClick)
@@ -196,7 +196,7 @@ fun PhotoThumb(
 ) {
     val file = photo?.file?.takeIf { it.isNotEmpty() }?.let { File(it) }?.takeIf { it.exists() }
     if (file != null) {
-        AsyncImage(model = file, contentDescription = photo.fileName, contentScale = contentScale, modifier = modifier.background(background))
+        AsyncImage(model = file, contentDescription = photo?.fileName, contentScale = contentScale, modifier = modifier.background(background))
     } else {
         Box(modifier.stripes())
     }

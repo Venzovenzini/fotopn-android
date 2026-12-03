@@ -419,12 +419,12 @@ private fun GroupRow(g: PnGroup, onClick: () -> Unit) {
 @Composable
 fun DetailScreen(vm: AppViewModel, data: AppData, online: Boolean) {
     val pn = vm.detailPn.orEmpty()
-    val items = data.photos.filter { it.pn == pn }.sortedByDescending { it.seq }
+    val photos = data.photos.filter { it.pn == pn }.sortedByDescending { it.seq }
     val next = (data.counters[pn] ?: 0) + 1
     ScreenColumn {
         BackHeader(pn, folderLabel(data.destination, pn)) { vm.go(Screen.HISTORY) }
         LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 20.dp, vertical = 4.dp)) {
-            items(items, key = { it.id }) { p -> DetailRow(p, online) }
+            items(photos, key = { it.id }) { p -> DetailRow(p, online) }
         }
         Box(Modifier.fillMaxWidth().background(C.Bg).topRule().padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 20.dp)) {
             FButton(

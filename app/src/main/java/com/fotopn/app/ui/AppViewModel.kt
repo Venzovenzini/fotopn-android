@@ -137,7 +137,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         try {
             val max = app.graph.maxSeq(data.value.destination, v)
             repo.applyServerMax(v, max)
-        } catch (_: Exception) {
+        } catch (e: Exception) {
             // Sin conexión o sin permiso: se volverá a verificar al subir.
         } finally {
             checkingPn = false
@@ -212,7 +212,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 repo.setAuthProblem(false)
                 go(Screen.HOME)
                 if (UploadWorker.hasPending(app)) UploadWorker.enqueue(app)
-            } catch (_: SignInCancelledException) {
+            } catch (e: SignInCancelledException) {
             } catch (e: Exception) {
                 showToast("No se pudo iniciar sesión: ${e.message ?: e.javaClass.simpleName}")
             } finally {
@@ -231,7 +231,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 repo.setAuthProblem(false)
                 UploadWorker.enqueue(app)
                 showToast("Sesión renovada. Subiendo la cola…")
-            } catch (_: SignInCancelledException) {
+            } catch (e: SignInCancelledException) {
             } catch (e: Exception) {
                 showToast("No se pudo renovar la sesión: ${e.message ?: e.javaClass.simpleName}")
             } finally {
